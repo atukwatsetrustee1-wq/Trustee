@@ -270,6 +270,30 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(56, 189, 248, 0.45);
     }
+  
+    /* Calm, smooth scrolling */
+    .liquid-orb { animation: none; opacity: .3; will-change: auto; filter: blur(60px); }
+    .liquid-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(20,28,52,.55); box-shadow: 0 8px 24px rgba(0,0,0,.3), inset 0 1px 1px rgba(255,255,255,.22); }
+    header .liquid-glass, #bookModal .liquid-glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .liquid-glass::before, .liquid-btn::after { display: none; }
+    .liquid-btn { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .4s ease-out, transform .4s ease-out; will-change: auto; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.visible.liquid-glass-interactive:hover { transform: translateY(-4px); }
+    .orb-1, .orb-2 { animation: liquidFloat 36s ease-in-out infinite alternate; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    #home { animation: pageIn .7s ease-out; }
+    details[open] p { animation: pageIn .3s ease-out; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .orb-1, .orb-2, #home, details[open] p { animation: none; } }
+    section { scroll-margin-top: 6rem; }
+  
+    /* No flashing: content is always visible and only slides gently */
+    .reveal { opacity: 1; transform: translateY(14px); transition: transform .45s ease-out; }
+    .reveal.visible { transform: none; }
+    .orb-1, .orb-2 { animation: none; }
+    #home { animation: none; }
+    header .liquid-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(12,18,38,.94); }
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
   </style>
 </head>
 
@@ -302,6 +326,7 @@
         <a href="#skills" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Skills & Services</a>
         <a href="#books" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Books (3)</a>
         <a href="#showcase" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Showcase</a>
+        <a href="#faq" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition">FAQ</a>
         <a href="#contact" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-white transition">Contact</a>
       </div>
 
@@ -313,7 +338,7 @@
           rel="noopener noreferrer"
           class="liquid-btn hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500/80 to-teal-500/80 border border-emerald-300/40 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-emerald-950/40 hover:from-emerald-400/90 hover:to-teal-400/90"
         >
-          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-white"></span>
           WhatsApp Me
         </a>
 
@@ -373,7 +398,7 @@
         <div class="lg:col-span-7 space-y-6 reveal">
           <!-- Education & Availability Pill -->
           <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full liquid-glass text-xs sm:text-sm text-sky-200">
-            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
             <span class="font-medium">Alumni of Standard High School Zana</span>
             <span class="text-white/30">•</span>
             <span class="text-emerald-300 font-medium">Available for Projects</span>
@@ -440,7 +465,7 @@
         </div>
 
         <!-- Right Hero Portrait Card (Liquid Glass Frame) -->
-        <div class="lg:col-span-5 reveal" style="transition-delay: 140ms;">
+        <div class="lg:col-span-5 reveal">
           <div id="heroTiltCard" class="relative mx-auto max-w-md liquid-glass rounded-[2rem] p-3.5 sm:p-4 shadow-2xl">
             <div class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-slate-900">
               <!-- User's Uploaded Portrait -->
@@ -450,7 +475,7 @@
                 class="w-full h-full object-cover object-top scale-[1.01] hover:scale-105 transition-transform duration-700"
               />
               <!-- Specular Glass Light Sweep -->
-              <div class="portrait-shimmer"></div>
+              
               <!-- Subtle Bottom Gradient Vignette -->
               <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#05070f]/95 via-[#05070f]/45 to-transparent"></div>
 
@@ -469,6 +494,7 @@
         </div>
       </div>
 
+      <nav aria-label="Main services" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6"><a href="#skills" class="liquid-glass liquid-glass-interactive rounded-2xl px-4 py-4 text-center text-sm font-semibold text-white">Website Design</a><a href="#skills" class="liquid-glass liquid-glass-interactive rounded-2xl px-4 py-4 text-center text-sm font-semibold text-white">App Interface Redesign</a><a href="#skills" class="liquid-glass liquid-glass-interactive rounded-2xl px-4 py-4 text-center text-sm font-semibold text-white">ICT &amp; Office Work</a><a href="#skills" class="liquid-glass liquid-glass-interactive rounded-2xl px-4 py-4 text-center text-sm font-semibold text-white">Writing &amp; Publishing</a></nav>
       <!-- ======================================================================
            HIGHLIGHT METRICS / CREDENTIALS STRIP
            ====================================================================== -->
@@ -548,6 +574,8 @@
               Whether I am architecting responsive websites with fluid modern interfaces, organizing complex data into automated spreadsheets and relational databases, formatting executive publications and presentations, or writing books archived globally on <strong class="text-emerald-300">Internet Archive</strong>, I bring clarity, discipline, and aesthetic excellence to every project.
             </p>
 
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">I am based in Zana, Wakiso, and I enjoy turning rough ideas, scattered records and plain screens into work that is clear and pleasant to use. I listen first, agree on what you need, then build it step by step and show you progress along the way.</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">I also modify apps to give them a cleaner, more attractive look, paying attention to colour, icons, spacing and readability so that an app feels fresh and is still easy to find your way around.</p>
             <!-- Core Pillars Pills -->
             <div class="pt-2 flex flex-wrap gap-2.5">
               <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ Custom Website Design</span>
@@ -556,6 +584,8 @@
               <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ Database Publications</span>
               <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ Presentations</span>
               <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ Book Authoring</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ App Interface Redesign</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-200">✓ Canva &amp; Publisher Design</span>
             </div>
           </div>
         </div>
@@ -600,7 +630,7 @@
         </article>
 
         <!-- Service 2: Spreadsheets & Data Modeling -->
-        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal" style="transition-delay: 80ms;">
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-500/25 border border-emerald-300/30 flex items-center justify-center text-emerald-300 mb-5">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -620,7 +650,7 @@
         </article>
 
         <!-- Service 3: Word Processing & Documentation -->
-        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal" style="transition-delay: 160ms;">
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-400/25 to-cyan-500/25 border border-blue-300/30 flex items-center justify-center text-blue-300 mb-5">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -640,7 +670,7 @@
         </article>
 
         <!-- Service 4: Database Publications -->
-        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-400/25 to-pink-500/25 border border-purple-300/30 flex items-center justify-center text-purple-300 mb-5">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -660,7 +690,7 @@
         </article>
 
         <!-- Service 5: Presentations -->
-        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal" style="transition-delay: 260ms;">
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-orange-500/25 border border-amber-300/30 flex items-center justify-center text-amber-300 mb-5">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -680,7 +710,7 @@
         </article>
 
         <!-- Service 6: Book Writing & Digital Archiving -->
-        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal" style="transition-delay: 320ms;">
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 flex flex-col justify-between reveal">
           <div>
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-400/25 to-indigo-500/25 border border-rose-300/30 flex items-center justify-center text-rose-300 mb-5">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -698,9 +728,16 @@
             <span class="px-2.5 py-1 rounded-lg bg-white/5">E-Book Layout</span>
           </div>
         </article>
+        <article class="liquid-glass liquid-glass-interactive rounded-3xl p-7 sm:p-9 md:col-span-2 lg:col-span-3 reveal">
+          <h3 class="font-display font-bold text-2xl text-white mb-3">App Modification &amp; Interface Redesign</h3>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">I give apps a nicer, more modern appearance. That includes new colour themes, refreshed icons, tidier layouts, readable text and glass-style effects. I work on your own apps, open-source apps, and others where the owner allows changes.</p>
+          <div class="flex flex-wrap gap-2 pt-4 text-xs text-sky-200"><span class="px-2.5 py-1 rounded-lg bg-white/5">Themes &amp; Colours</span><span class="px-2.5 py-1 rounded-lg bg-white/5">Icons</span><span class="px-2.5 py-1 rounded-lg bg-white/5">Layout Polish</span><span class="px-2.5 py-1 rounded-lg bg-white/5">Dark Mode</span></div>
+        </article>
+      
       </div>
     </section>
 
+    <section id="process" class="max-w-6xl mx-auto pt-24 sm:pt-32"><div class="max-w-2xl mb-10 reveal"><h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">How I work</h2><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">A simple path from your first message to the finished job.</p></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><p class="text-sky-300 font-display font-bold mb-2">1</p><h3 class="font-display font-bold text-lg text-white mb-2">Talk</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">You tell me what you need, who it is for and when you need it. A WhatsApp message is enough to begin.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><p class="text-sky-300 font-display font-bold mb-2">2</p><h3 class="font-display font-bold text-lg text-white mb-2">Plan</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">We agree on the scope, the style, the price and the delivery date before work starts.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><p class="text-sky-300 font-display font-bold mb-2">3</p><h3 class="font-display font-bold text-lg text-white mb-2">Build</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">I design and build, sharing previews so you can correct things early.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><p class="text-sky-300 font-display font-bold mb-2">4</p><h3 class="font-display font-bold text-lg text-white mb-2">Deliver</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">You receive the finished files with a short explanation of how to use and update them.</p></div></div></section>
     <!-- ========================================================================
          PUBLISHED BOOKS SECTION (INTERNET ARCHIVE SHOWCASE)
          ======================================================================== -->
@@ -778,7 +815,7 @@
         </div>
 
         <!-- Book 2 -->
-        <div class="liquid-glass liquid-glass-interactive rounded-[2rem] p-5 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+        <div class="liquid-glass liquid-glass-interactive rounded-[2rem] p-5 flex flex-col justify-between reveal">
           <div>
             <div class="relative rounded-2xl overflow-hidden aspect-[16/11] mb-5 border border-white/15">
               <img
@@ -823,7 +860,7 @@
         </div>
 
         <!-- Book 3 -->
-        <div class="liquid-glass liquid-glass-interactive rounded-[2rem] p-5 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+        <div class="liquid-glass liquid-glass-interactive rounded-[2rem] p-5 flex flex-col justify-between reveal">
           <div>
             <div class="relative rounded-2xl overflow-hidden aspect-[16/11] mb-5 border border-white/15">
               <img
@@ -1011,6 +1048,7 @@
       </div>
     </section>
 
+    <section id="why" class="max-w-6xl mx-auto pt-24 sm:pt-32"><div class="max-w-2xl mb-10 reveal"><h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Why work with me</h2><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Practical skills, honest communication and care for detail.</p></div><div class="grid md:grid-cols-2 gap-5"><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><h3 class="font-display font-bold text-lg text-white mb-2">Many skills, one person</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">Websites, app looks, spreadsheets, databases, documents and slides are handled together, so your style stays consistent.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><h3 class="font-display font-bold text-lg text-white mb-2">Design that stays readable</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">Good looks should help people. I check that text is clear and that pages work well on a phone.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><h3 class="font-display font-bold text-lg text-white mb-2">Direct communication</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">You speak to the person doing the work, by call, WhatsApp, email or Instagram.</p></div><div class="liquid-glass liquid-glass-interactive rounded-3xl p-7 reveal"><h3 class="font-display font-bold text-lg text-white mb-2">Ready to learn your needs</h3><p class="text-sm sm:text-base text-slate-300 leading-relaxed">Every school, business and individual works differently, so I shape the work around yours.</p></div></div></section><section id="faq" class="max-w-6xl mx-auto pt-24 sm:pt-32"><div class="max-w-2xl mb-10 reveal"><h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Frequently asked questions</h2><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Answers to the things people usually ask first.</p></div><div class="space-y-3"><details class="liquid-glass rounded-2xl p-5 reveal"><summary class="cursor-pointer font-semibold text-white">What can you make for me?</summary><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Websites, redesigned app interfaces, spreadsheets, databases, formatted documents, publications and presentations.</p></details><details class="liquid-glass rounded-2xl p-5 reveal"><summary class="cursor-pointer font-semibold text-white">Can you change how my app looks?</summary><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Yes, if it is your app, it is open source, or the owner permits changes. Send screenshots and describe the style you want.</p></details><details class="liquid-glass rounded-2xl p-5 reveal"><summary class="cursor-pointer font-semibold text-white">Do you work with people outside Zana?</summary><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Yes. Files and previews can be shared online, so we can work from anywhere.</p></details><details class="liquid-glass rounded-2xl p-5 reveal"><summary class="cursor-pointer font-semibold text-white">How long does a project take?</summary><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">It depends on the size of the job. We agree on a delivery date before I start.</p></details><details class="liquid-glass rounded-2xl p-5 reveal"><summary class="cursor-pointer font-semibold text-white">Are you open to employment?</summary><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">Yes. I am available immediately for full-time office, data entry or ICT work in Zana and along Entebbe Road.</p></details></div></section><section class="max-w-6xl mx-auto pt-24"><div class="liquid-glass rounded-[2rem] p-8 sm:p-12 text-center reveal"><h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Have a project in mind?</h2><p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3 max-w-2xl mx-auto">Tell me what you want built or improved, and we will discuss the scope, timing and next steps.</p><a href="#contact" class="liquid-btn inline-block mt-6 px-7 py-3.5 rounded-2xl bg-sky-500/80 border border-white/30 font-semibold text-white">Discuss your project</a></div></section>
     <!-- ========================================================================
          CONTACT & DIRECT CONNECT SECTION
          ======================================================================== -->
@@ -1125,6 +1163,7 @@
                     class="w-full px-4 py-3 rounded-xl bg-[#0d1428] border border-white/15 text-sm text-white focus:outline-none focus:border-sky-400 transition"
                   >
                     <option value="Professional Website Design">Professional Website Design</option>
+                    <option value="App Interface Redesign">App Interface Redesign</option>
                     <option value="Spreadsheets & Data Analysis">Spreadsheets &amp; Data Analysis</option>
                     <option value="Word Processing & Formatting">Word Processing &amp; Formatting</option>
                     <option value="Database & Desktop Publications">Database &amp; Desktop Publications</option>
@@ -1165,6 +1204,7 @@
        FOOTER
        ======================================================================== -->
   <footer class="border-t border-white/10 py-10 px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-400">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-3 gap-8 text-left mb-8"><div><h3 class="font-bold text-white mb-3">Services</h3><ul class="space-y-2"><li><a class="hover:text-sky-300" href="#skills">Website design</a></li><li><a class="hover:text-sky-300" href="#skills">App redesign</a></li><li><a class="hover:text-sky-300" href="#skills">Office &amp; ICT work</a></li></ul></div><div><h3 class="font-bold text-white mb-3">Explore</h3><ul class="space-y-2"><li><a class="hover:text-sky-300" href="#about">About me</a></li><li><a class="hover:text-sky-300" href="#books">My books</a></li><li><a class="hover:text-sky-300" href="#showcase">Work showcase</a></li><li><a class="hover:text-sky-300" href="#faq">FAQ</a></li></ul></div><div><h3 class="font-bold text-white mb-3">Get in touch</h3><ul class="space-y-2"><li><a class="hover:text-sky-300" href="tel:+256700125237">0700125237</a></li><li><a class="hover:text-sky-300" href="mailto:atukwatse.trustee@gmail.com">atukwatse.trustee@gmail.com</a></li><li><a class="hover:text-sky-300" href="https://instagram.com/atukwatse_trustee">@atukwatse_trustee</a></li></ul></div></div>
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <p class="font-medium text-slate-300">
         © <span id="currentYear"></span> ATUKWATSE SAMUEL TRUSTEE. All Rights Reserved.
@@ -1309,7 +1349,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: '0px 0px 80px 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
